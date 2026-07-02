@@ -9,6 +9,12 @@
 [![Documentation](https://img.shields.io/badge/docs-online-blue.svg)](https://docs.skelfresearch.com/slorg)
 [![GitHub stars](https://img.shields.io/github/stars/skelf-research/slorg.svg?style=social)](https://github.com/skelf-research/slorg)
 
+<p align="center">
+  <a href="https://slorg.skelfresearch.com"><b>Website</b></a> •
+  <a href="https://docs.skelfresearch.com/slorg">Documentation</a> •
+  <a href="https://skelfresearch.com">Skelf Research</a>
+</p>
+
 ---
 
 **LORG** is an AI-powered search engine that combines Large Language Models with knowledge graph generation to deliver precise, context-aware answers. Unlike traditional search, LORG *understands* your query, builds a knowledge graph, and intelligently scores web results for relevance.
@@ -205,3 +211,15 @@ MIT License - see [LICENSE](LICENSE) for details.
   <a href="https://docs.skelfresearch.com/slorg">Documentation</a> ·
   <a href="https://www.npmjs.com/package/lorg">npm</a>
 </p>
+
+---
+
+## Part of Skelf Research
+
+`slorg` is built by **[Skelf Research](https://skelfresearch.com)** — an independent UK AI research lab publishing production-grade open-source projects.
+
+🌐 [Website](https://slorg.skelfresearch.com) · 📚 [Documentation](https://docs.skelfresearch.com/slorg) · 🔬 [All projects](https://skelfresearch.com/projects) · 🤗 [Hugging Face](https://huggingface.co/skelfresearch)
+
+**Related projects:** [polymathy](https://polymathy.skelfresearch.com) (answer-engine service) · [memista](https://memista.skelfresearch.com) (vector search for Rust) · [embedcache](https://embedcache.skelfresearch.com) (local embedding cache)
+
+<sub>Released under MIT / Apache-2.0. © Skelf Research Limited.</sub>
