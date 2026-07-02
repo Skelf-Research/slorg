@@ -23,7 +23,6 @@ theme:
         icon: material/brightness-4
         name: Switch to light mode
   features:
-    - navigation.tabs
     - navigation.sections
     - navigation.expand
     - search.highlight
@@ -81,7 +80,7 @@ plugins:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/skelf-research/slorg
+      link: https://github.com/Skelf-Research/slorg
     - icon: fontawesome/brands/npm
       link: https://www.npmjs.com/package/lorg
   generator: false
