@@ -228,4 +228,4 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 **Related projects:** [polymathy](https://polymathy.skelfresearch.com) (answer-engine service) · [memista](https://memista.skelfresearch.com) (vector search for Rust) · [embedcache](https://embedcache.skelfresearch.com) (local embedding cache)
 
-<sub>Released under MIT / Apache-2.0. © Skelf Research Limited.</sub>
+<sub>Released under the MIT License. © Skelf Research Limited.</sub>
