@@ -199,6 +199,12 @@ npm install
 npm run dev
 ```
 
+## Releasing
+
+1. Move the `[Unreleased]` entries in `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading and set the same version in `package.json`.
+2. Commit, then tag and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. The Release workflow creates the GitHub Release with that changelog section as its notes. It fails if the section is missing.
+
 ## License
 
 MIT License - see [LICENSE](LICENSE) for details.
@@ -222,4 +228,4 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 **Related projects:** [polymathy](https://polymathy.skelfresearch.com) (answer-engine service) · [memista](https://memista.skelfresearch.com) (vector search for Rust) · [embedcache](https://embedcache.skelfresearch.com) (local embedding cache)
 
-<sub>Released under MIT / Apache-2.0. © Skelf Research Limited.</sub>
+<sub>Released under the MIT License. © Skelf Research Limited.</sub>
