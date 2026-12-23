@@ -1,6 +1,7 @@
 import OpenAI from 'openai';
 import { JSDOM } from 'jsdom';
 import { encoding_for_model } from 'tiktoken';
+import { safeFetchText } from './safe-fetch.js';
 
 class LorgSearch {
   constructor(apiKey) {
@@ -11,7 +12,8 @@ class LorgSearch {
     
     // Environment variables with defaults
     this.defaultModel = process.env.LORG_DEFAULT_MODEL || "gpt-4o-mini";
-    this.searchApiUrl = process.env.LORG_SEARCH_API_URL || "https://search-dev.d736.uk/search";
+    // SearxNG endpoint; must be configured (no shared default instance)
+    this.searchApiUrl = process.env.LORG_SEARCH_API_URL || "";
     this.searchEngines = process.env.LORG_SEARCH_ENGINES || "google,yahoo,bing,duckduckgo";
     this.searchLimit = process.env.LORG_SEARCH_LIMIT || "20";
   }
@@ -77,6 +79,9 @@ class LorgSearch {
   }
 
   async searchSearxNG(keywords) {
+    if (!this.searchApiUrl) {
+      throw new Error('SearxNG search error: LORG_SEARCH_API_URL is not set. Point it at your SearxNG /search endpoint.');
+    }
     try {
       const response = await fetch(this.searchApiUrl, {
         method: 'POST',
@@ -100,8 +105,7 @@ class LorgSearch {
 
   async fetchHtml(url) {
     try {
-      const response = await fetch(url);
-      const html = await response.text();
+      const html = await safeFetchText(url);
       const dom = new JSDOM(html);
       const content = dom.window.document.body.textContent || "";
       return content.trim();

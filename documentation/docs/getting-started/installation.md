@@ -74,7 +74,7 @@ Set your OpenAI API key:
 |----------|---------|-------------|
 | `OPENAI_BASE_URL` | OpenAI default | Custom OpenAI API endpoint |
 | `LORG_DEFAULT_MODEL` | `gpt-4o-mini` | Default model for queries |
-| `LORG_SEARCH_API_URL` | `https://search-dev.d736.uk/search` | SearxNG API URL |
+| `LORG_SEARCH_API_URL` | - (required) | SearxNG API URL |
 | `LORG_SEARCH_ENGINES` | `google,yahoo,bing,duckduckgo` | Search engines to use |
 | `LORG_SEARCH_LIMIT` | `20` | Maximum search results |
 

@@ -16,7 +16,7 @@ LORG can be configured through environment variables and runtime options.
 |----------|---------|-------------|
 | `OPENAI_BASE_URL` | OpenAI default | Custom OpenAI-compatible API endpoint |
 | `LORG_DEFAULT_MODEL` | `gpt-4o-mini` | Default model for all operations |
-| `LORG_SEARCH_API_URL` | `https://search-dev.d736.uk/search` | SearxNG instance URL |
+| `LORG_SEARCH_API_URL` | - (required) | SearxNG instance URL |
 | `LORG_SEARCH_ENGINES` | `google,yahoo,bing,duckduckgo` | Comma-separated list of engines |
 | `LORG_SEARCH_LIMIT` | `20` | Maximum results from search API |
 | `PORT` | `3000` | Server port (server mode only) |
