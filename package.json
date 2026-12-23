@@ -2,7 +2,7 @@
   "name": "lorg",
   "version": "1.0.1",
   "description": "AI-powered search engine that thinks before it searches. Combines LLMs with knowledge graphs for precise, context-aware answers.",
-  "author": "Dipankar Sarkar <me@dipankar.name>",
+  "author": "Dipankar Sarkar <25072+dipankar@users.noreply.github.com>",
   "license": "MIT",
   "homepage": "https://docs.skelfresearch.com/slorg",
   "repository": {
