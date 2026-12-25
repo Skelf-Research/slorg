@@ -44,7 +44,7 @@
     "dev": "vite dev",
     "dev:web": "vite dev",
     "preview": "vite preview",
-    "test": "node tests/lib.test.js",
+    "test": "npm run build:lib && node --test tests/*.test.js",
     "prepublishOnly": "npm run build"
   },
   "keywords": [

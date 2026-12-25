@@ -2,6 +2,7 @@ import { json } from '@sveltejs/kit';
 import OpenAI from 'openai';
 import { OPENAI_API_KEY } from '$env/static/private';
 import { encoding_for_model } from 'tiktoken';
+import { guard } from '$lib/server/guard.js';
 
 const openai = new OpenAI({
   apiKey: OPENAI_API_KEY
@@ -29,15 +30,19 @@ async function callOpenAI(system, user) {
   return { content: completion.choices[0].message.content, tokens: totalTokens };
 }
 
-export async function POST({ request }) {
+const MAX_QUERY_CHARS = 2000;
+const MAX_GRAPH_CHARS = 20_000;
+const MAX_HTML_CHARS = 50_000;
+
+const clip = (value, max) => String(value ?? '').slice(0, max);
+
+export async function POST({ request, url }) {
+  const denied = guard(request, url);
+  if (denied) return denied;
+
   const { action, payload } = await request.json();
   let result, tokens;
 
-  // Get additional context from request headers
-  const userAgent = request.headers.get('user-agent') || 'Unknown';
-  const ipAddress = request.headers.get('x-forwarded-for') || request.headers.get('cf-connecting-ip') || 'Unknown';
-  const acceptLanguage = request.headers.get('accept-language') || 'Unknown';
-  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown';
   const currentDate = new Date().toISOString();
 
   try {
@@ -45,28 +50,24 @@ export async function POST({ request }) {
       case 'generateAnswerAndGraph':
         ({ content: result, tokens } = await callOpenAI(
           "Generate an answer and a knowledge graph for the given query. The answer should be a concise and accurate response to the query. The knowledge graph should be a structured representation of the query, including entities, relationships, and other relevant information.",
-          payload
+          clip(payload, MAX_QUERY_CHARS)
         ));
         break;
       case 'extractKeywords':
         ({ content: result, tokens } = await callOpenAI(
           "Extract a list of potential search keywords from the given knowledge graph. The keywords should be a concise and accurate representation of the query, including entities, relationships, and other relevant information.",
-          JSON.stringify(payload)
+          clip(JSON.stringify(payload), MAX_GRAPH_CHARS)
         ));
         break;
       case 'processHtmlContent':
         ({ content: result, tokens } = await callOpenAI(
           "Analyze HTML content and determine its relevance (as a score between 0 and 1) to the given query. Extract the main textual content from the HTML, ignoring boilerplate elements like headers, footers, and navigation. Then, determine how well this query is answered by the extracted content and strict about the rating. Consider the provided context information when analyzing relevance. Return the matchScore and the extractedContent.",
-          `Query: ${payload.query}
+          `Query: ${clip(payload?.query, MAX_QUERY_CHARS)}
 
 Context Information:
 - Current Date: ${currentDate}
-- User IP: ${ipAddress}
-- User Agent: ${userAgent}
-- Accept-Language: ${acceptLanguage}
-- Timezone: ${timezone}
 
-HTML content: ${payload.html}`
+HTML content: ${clip(payload?.html, MAX_HTML_CHARS)}`
         ));
         break;
       default:

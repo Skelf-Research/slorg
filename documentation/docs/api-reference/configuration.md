@@ -22,7 +22,7 @@ Complete reference for all LORG configuration options.
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `LORG_DEFAULT_MODEL` | `gpt-4o-mini` | Default model for all operations |
-| `LORG_SEARCH_API_URL` | `https://search-dev.d736.uk/search` | SearxNG API URL |
+| `LORG_SEARCH_API_URL` | - (required) | Your SearxNG `/search` URL |
 | `LORG_SEARCH_ENGINES` | `google,yahoo,bing,duckduckgo` | Search engines to use |
 | `LORG_SEARCH_LIMIT` | `20` | Maximum results from search API |
 

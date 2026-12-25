@@ -13,6 +13,12 @@ copyFileSync(
   join(distDir, 'index.js')
 );
 
+// Copy the safe fetch helper used by the library
+copyFileSync(
+  join(process.cwd(), 'src', 'lib', 'safe-fetch.js'),
+  join(distDir, 'safe-fetch.js')
+);
+
 // Copy the server file
 copyFileSync(
   join(process.cwd(), 'src', 'lib', 'server.js'),
