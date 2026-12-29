@@ -1,20 +1,24 @@
-# Dockerfile for AI Search App
-FROM node:18-alpine
+# syntax=docker/dockerfile:1
 
-# Set working directory
+# ---- Build stage: full install + SvelteKit production build ----
+FROM node:22-alpine AS build
 WORKDIR /app
-
-# Copy package files
-COPY package*.json ./
-
-# Install dependencies
-RUN npm ci --only=production
-
-# Copy application code
+COPY package.json package-lock.json ./
+RUN npm ci
 COPY . .
+RUN npm run build:web && npm prune --omit=dev
 
-# Expose port
+# ---- Runtime stage: adapter-node server only, non-root ----
+FROM node:22-alpine AS runtime
+ENV NODE_ENV=production \
+    HOST=0.0.0.0 \
+    PORT=3000
+WORKDIR /app
+COPY --from=build --chown=node:node /app/build ./build
+COPY --from=build --chown=node:node /app/node_modules ./node_modules
+COPY --from=build --chown=node:node /app/package.json ./package.json
+USER node
 EXPOSE 3000
-
-# Start the application
-CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+CMD ["node", "build"]

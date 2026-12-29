@@ -1,11 +1,17 @@
 import { json } from '@sveltejs/kit';
 import OpenAI from 'openai';
-import { OPENAI_API_KEY } from '$env/static/private';
+import { env } from '$env/dynamic/private';
 import { encoding_for_model } from 'tiktoken';
 
-const openai = new OpenAI({
-  apiKey: OPENAI_API_KEY
-});
+// Read the key at request time ($env/dynamic/private) so the production
+// server can start -- and pass its healthcheck -- without the key baked in
+// at image build time; Docker supplies it via `docker run -e OPENAI_API_KEY`.
+function getOpenAI() {
+  if (!env.OPENAI_API_KEY) {
+    throw new Error('OPENAI_API_KEY is not set');
+  }
+  return new OpenAI({ apiKey: env.OPENAI_API_KEY });
+}
 
 function countTokens(text, model = 'gpt-4o') {
   //const encoder = encoding_for_model(model);
@@ -17,7 +23,7 @@ function countTokens(text, model = 'gpt-4o') {
 
 async function callOpenAI(system, user) {
   const inputTokens = countTokens(system) + countTokens(user);
-  const completion = await openai.chat.completions.create({
+  const completion = await getOpenAI().chat.completions.create({
     model: "gpt-4o-mini",
     messages: [
       { role: "system", content: `${system} Provide your response as a valid JSON object.` },
