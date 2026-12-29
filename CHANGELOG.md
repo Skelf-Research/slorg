@@ -16,4 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   production server, non-root user, healthcheck).
 - Documentation site under `documentation/`.
 
+### Changed
+
+- Node.js 22 or newer is now required (`engines.node` is `>=22.0.0`), applying to the npm package (CLI and library) as well as the Docker image (#5).
+
 [Unreleased]: https://github.com/Skelf-Research/slorg/commits/main
