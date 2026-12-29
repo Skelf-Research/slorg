@@ -1,22 +1,12 @@
 import { json } from '@sveltejs/kit';
 import OpenAI from 'openai';
 import { OPENAI_API_KEY } from '$env/static/private';
-import { encoding_for_model } from 'tiktoken';
 
 const openai = new OpenAI({
   apiKey: OPENAI_API_KEY
 });
 
-function countTokens(text, model = 'gpt-4o') {
-  //const encoder = encoding_for_model(model);
-  //const tokens = encoder.encode(text);
-  //encoder.free();
-  return 0;
-  //return tokens.length;
-}
-
 async function callOpenAI(system, user) {
-  const inputTokens = countTokens(system) + countTokens(user);
   const completion = await openai.chat.completions.create({
     model: "gpt-4o-mini",
     messages: [
@@ -25,7 +15,7 @@ async function callOpenAI(system, user) {
     ],
     response_format: { "type": "json_object" }
   });
-  const totalTokens = inputTokens + completion.usage.total_tokens;
+  const totalTokens = completion.usage?.total_tokens ?? 0;
   return { content: completion.choices[0].message.content, tokens: totalTokens };
 }
 

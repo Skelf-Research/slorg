@@ -15,4 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - SvelteKit web app and Dockerfile.
 - Documentation site under `documentation/`.
 
+### Fixed
+
+- `tokenCount` no longer counts prompt tokens twice (#10).
+
 [Unreleased]: https://github.com/Skelf-Research/slorg/commits/main
