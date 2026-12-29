@@ -1,0 +1,10 @@
+.git
+.github
+node_modules
+.svelte-kit
+build
+dist
+.env
+.env.*
+!.env.example
+npm-debug.log*

@@ -70,7 +70,20 @@ npm install -g lorg
 npm install lorg
 ```
 
-**Requirements:** Node.js 18+ and an [OpenAI API key](https://platform.openai.com/api-keys)
+**Requirements:** Node.js 22+ and an [OpenAI API key](https://platform.openai.com/api-keys)
+
+### Run with Docker
+
+```bash
+docker build -t slorg:dev .
+docker run --rm -p 3000:3000 -e OPENAI_API_KEY=your-key slorg:dev
+# open http://localhost:3000
+```
+
+The image is a multi-stage `node:22-alpine` build: the SvelteKit app is built
+with `@sveltejs/adapter-node` and served by `node build` (not `vite preview`),
+running as the non-root `node` user with a healthcheck on `/`. The OpenAI key
+is read at runtime, so it is never baked into the image.
 
 ## Usage
 
