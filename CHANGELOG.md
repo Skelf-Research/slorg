@@ -15,4 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - SvelteKit web app and Dockerfile.
 - Documentation site under `documentation/`.
 
+### Fixed
+
+- The `lorg` command works from the published package: the CLI is now included in `dist/`, and the stray debug output is gone (#16).
+
 [Unreleased]: https://github.com/Skelf-Research/slorg/commits/main
