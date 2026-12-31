@@ -162,11 +162,12 @@ HTML content: ${html}`
           const { result: { extractedContent, matchScore }, tokens: tokens3 } = await this.processHtmlContent(html, query, answer);
           tokenCount += tokens3;
           
+          const score = Number(matchScore);
           bestMatches.push({
             answer,
             source: result.url,
-            score: matchScore,
-            content: extractedContent,
+            score: Number.isFinite(score) ? Math.max(0, Math.min(1, score)) : 0,
+            content: String(extractedContent ?? ''),
             title: result.title
           });
           
