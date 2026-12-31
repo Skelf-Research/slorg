@@ -90,14 +90,20 @@ lorg -r 3 "Best practices for React hooks"
 ### REST API Server
 
 ```bash
-# Start the server
+# Start the server (set LORG_SERVER_TOKEN, or use the token printed at startup)
+export LORG_SERVER_TOKEN=change-me
 lorg server -p 3000
 
 # Query via curl
 curl -X POST http://localhost:3000/search \
+  -H "Authorization: Bearer $LORG_SERVER_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"query": "How does CRISPR work?"}'
 ```
+
+`/search` requires the bearer token. Use `--no-auth` only for trusted local use.
+Browser access from other origins is off unless listed in `LORG_CORS_ORIGINS`
+(or `--cors-origin`). `maxResults` is capped at 10.
 
 ### Node.js Library
 
@@ -138,6 +144,11 @@ Query → LLM Answer → Knowledge Graph → Keywords → Web Search → AI Rank
 | `OPENAI_API_KEY` | - | Your OpenAI API key (required) |
 | `OPENAI_BASE_URL` | OpenAI | Custom OpenAI-compatible endpoint |
 | `LORG_DEFAULT_MODEL` | `gpt-4o-mini` | Default model for all operations |
+| `LORG_SEARCH_API_URL` | - | Your SearxNG `/search` endpoint (required for search) |
+| `PUBLIC_LORG_SEARCH_API_URL` | - | SearxNG endpoint used by the web app |
+| `LORG_SERVER_TOKEN` | generated | Bearer token for `lorg server` |
+| `LORG_CORS_ORIGINS` | - | Comma-separated origins allowed to call `lorg server` from a browser |
+| `LORG_API_TOKEN` | - | Optional bearer token for non-browser clients of the web app's `/api/*` routes |
 | `LORG_SEARCH_ENGINES` | `google,bing,yahoo,duckduckgo` | Search engines to use |
 | `LORG_SEARCH_LIMIT` | `20` | Max results from search API |
 

@@ -95,6 +95,9 @@ program
   .description('Start the Lorg search server')
   .option('-p, --port <port>', 'Port to run the server on', '3000')
   .option('-k, --api-key <key>', 'OpenAI API key')
+  .option('-t, --token <token>', 'Bearer token required on /search (default: $LORG_SERVER_TOKEN, or a generated one)')
+  .option('--cors-origin <origins>', 'Comma-separated browser origins allowed to call the API (default: $LORG_CORS_ORIGINS)')
+  .option('--no-auth', 'Disable the bearer token check (only for trusted local use)')
   .action((options) => {
     const apiKey = options.apiKey || process.env.OPENAI_API_KEY;
     const port = parseInt(options.port, 10);
@@ -104,7 +107,11 @@ program
       process.exit(1);
     }
     
-    startServer(apiKey, port);
+    startServer(apiKey, port, {
+      token: options.token,
+      auth: options.auth,
+      corsOrigins: options.corsOrigin,
+    });
   });
 
 program.parse();

@@ -1,3 +1,5 @@
+import { env } from '$env/dynamic/public';
+
 export async function generateAnswerAndGraph(query) {
     const response = await fetch('/api/openai', {
       method: 'POST',
@@ -17,7 +19,11 @@ export async function generateAnswerAndGraph(query) {
   }
   
   export async function searchSearxNG(keywords) {
-    const response = await fetch(`https://search-dev.d736.uk/search`, {
+    const searchUrl = env.PUBLIC_LORG_SEARCH_API_URL;
+    if (!searchUrl) {
+      throw new Error('PUBLIC_LORG_SEARCH_API_URL is not set. Point it at your SearxNG /search endpoint.');
+    }
+    const response = await fetch(searchUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
