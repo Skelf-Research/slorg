@@ -29,8 +29,6 @@ class LorgSearch {
   }
 
   async callOpenAI(system, user, model = this.defaultModel) {
-    const inputTokens = this.countTokens(system) + this.countTokens(user);
-    
     try {
       const completion = await this.openai.chat.completions.create({
         model: model,
@@ -41,7 +39,7 @@ class LorgSearch {
         response_format: { "type": "json_object" }
       });
       
-      const totalTokens = inputTokens + completion.usage.total_tokens;
+      const totalTokens = completion.usage?.total_tokens ?? 0;
       return { content: completion.choices[0].message.content, tokens: totalTokens };
     } catch (error) {
       throw new Error(`OpenAI API error: ${error.message}`);
